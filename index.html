@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face Attendance System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Face Recognition Attendance</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Upload Student Photos (Staff)</h2>
+      <p>Select one or more images. For each image you'll be prompted to enter the student's name.</p>
+      <input id="photoUpload" type="file" accept="image/*" multiple />
+      <p class="muted">Tip: use one clear frontal face photo per student.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Load Camera & Start Recognition</h2>
+      <div class="video-wrap">
+        <video id="video" width="640" height="480" autoplay muted playsinline></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+      </div>
+      <div class="controls">
+        <button id="startCamera">Start Camera</button>
+        <button id="stopCamera">Stop Camera</button>
+        <button id="clearDatabase">Clear Database</button>
+      </div>
+      <p class="muted">Make sure the <code>/models</code> folder (face-api models) is present in this project root. See README for instructions.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Attendance</h2>
+      <button id="markAbsent">Mark Absent for Missing Students</button>
+      <button id="exportData">Export Data (JSON)</button>
+      <ul id="attendanceList"></ul>
+    </section>
+
+    <section class="card small">
+      <h3>Database (saved in browser localStorage)</h3>
+      <p id="dbInfo">Loading...</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Face Attendance • Demo</small>
+  </footer>
+
+  <!-- face-api.js from CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
